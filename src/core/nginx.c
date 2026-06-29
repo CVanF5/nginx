@@ -381,6 +381,10 @@ main(int argc, char *const *argv)
         ngx_single_process_cycle(cycle);
 
     } else {
+        if (ngx_init_master(cycle) != NGX_OK) {
+            return 1;
+        }
+
         ngx_master_process_cycle(cycle);
     }
 

@@ -80,6 +80,23 @@ ngx_init_modules(ngx_cycle_t *cycle)
 
 
 ngx_int_t
+ngx_init_master(ngx_cycle_t *cycle)
+{
+    ngx_uint_t  i;
+
+    for (i = 0; cycle->modules[i]; i++) {
+        if (cycle->modules[i]->init_master) {
+            if (cycle->modules[i]->init_master(cycle->log) != NGX_OK) {
+                return NGX_ERROR;
+            }
+        }
+    }
+
+    return NGX_OK;
+}
+
+
+ngx_int_t
 ngx_count_modules(ngx_cycle_t *cycle, ngx_uint_t type)
 {
     ngx_uint_t     i, next, max;
